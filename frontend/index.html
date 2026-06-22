@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinConecta Scoring Model</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Motor de scoring P2P</p>
+        <h1>FinConecta Scoring Model</h1>
+        <p>Aplicación para probar el modelo de riesgo crediticio: variables de entrada, reglas duras, normalización, logit, probabilidad de default, score, cupo y tasa.</p>
+      </div>
+      <div class="status" id="health">Validando API...</div>
+    </section>
+
+    <section class="grid">
+      <form class="panel" id="scoreForm">
+        <h2>Probar solicitud</h2>
+        <div class="fields">
+          <label>Edad <input name="edad" type="number" min="18" max="65" required></label>
+          <label>Ingreso mensual COP <input name="ingreso" type="number" min="500000" max="10000000" required></label>
+          <label>Gastos mensuales COP <input name="gastos" type="number" min="300000" max="8000000" required></label>
+          <label>Monto solicitado COP <input name="monto_solicitado" type="number" min="100000" max="8000000" required></label>
+          <label>Antigüedad laboral años <input name="antiguedad_laboral" type="number" min="0" max="20" step="0.1" required></label>
+          <label>Tiempo formulario segundos <input name="tiempo_formulario" type="number" min="60" max="1200" required></label>
+          <label>Número de intentos <input name="num_intentos" type="number" min="1" max="4" required></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="caseGood">Caso bueno</button>
+          <button type="button" id="caseReview">Caso revisión</button>
+          <button type="button" id="caseReject">Caso rechazo</button>
+          <button type="submit" class="primary">Calcular score</button>
+        </div>
+      </form>
+
+      <section class="panel result">
+        <h2>Resultado</h2>
+        <div id="resultEmpty" class="empty">Calcula una solicitud para ver el resultado del modelo.</div>
+        <div id="result" hidden>
+          <div class="scorecard">
+            <div><span id="score">—</span><small>Score 0 - 1000</small></div>
+            <strong id="decision">—</strong>
+          </div>
+          <div class="kpis">
+            <div><small>P(default)</small><b id="pd">—</b></div>
+            <div><small>Logit</small><b id="logit">—</b></div>
+            <div><small>Cupo máximo</small><b id="cupo">—</b></div>
+            <div><small>Tasa E.A.</small><b id="tea">—</b></div>
+          </div>
+          <h3>Variables derivadas</h3>
+          <pre id="derived"></pre>
+          <h3>Reglas aplicadas</h3>
+          <ul id="rules"></ul>
+        </div>
+      </section>
+    </section>
+
+    <section class="grid bottom">
+      <section class="panel">
+        <h2>Breakdown del modelo</h2>
+        <p class="muted">Cada aporte corresponde al coeficiente multiplicado por la variable normalizada.</p>
+        <table id="breakdown"><thead><tr><th>Variable</th><th>Z-score</th><th>Aporte logit</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="panel">
+        <h2>Parámetros activos</h2>
+        <div id="model"></div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>Historial de pruebas</h2>
+      <table id="history"><thead><tr><th>Fecha</th><th>Ingreso</th><th>Monto</th><th>DTI</th><th>RCI</th><th>Score</th><th>Decisión</th><th>Código</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
